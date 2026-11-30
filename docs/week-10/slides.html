@@ -125,14 +125,14 @@
     </ul>
   </div>
 
-  <!-- Slide 10: Exploring the Workspace -->
+<!-- Slide 10: Exploring the Workspace -->
   <div>
     <h3>Exploring the Tableau Workspace</h3>
     <ol>
-      <li><strong>Data Pane:</strong> Table fields &amp; Calculated Fields</li>
+      <li><strong>Data Pane:</strong> <code>Orders</code> fields &amp; your Calculated Fields</li>
       <li><strong>Columns &amp; Rows Shelves:</strong> Define axes and layout</li>
       <li><strong>Marks Card:</strong> Colour, Size, Label, Detail, Tooltip</li>
-      <li><strong>Filters &amp; Pages:</strong> Subset or animate your view</li>
+      <li><strong>Filters &amp; Pages:</strong> Subset (e.g. by <code>Region</code> or <code>Category</code>) or animate your view</li>
       <li><strong>Show Me (top-right):</strong> Suggests compatible chart types</li>
       <li><strong>Bottom Tabs:</strong> Switch between Data Source, Worksheets, Dashboards &amp; Stories</li>
     </ol>
@@ -142,8 +142,8 @@
   <div>
     <h3>Quick Recall: Blue vs. Green Pills</h3>
     <ul>
-      <li>🔵 <strong>Blue = Discrete (Dimensions):</strong> Categorical fields (e.g. <em>State/Province</em>, <em>Birth Region</em>, <em>Year</em>) — creates headers</li>
-      <li>🟢 <strong>Green = Continuous (Measures):</strong> Numerical fields (e.g. <em>Profit Ratio</em>, <em>Sales</em>, <em>Number of Volumes</em>) — creates axes</li>
+      <li>🔵 <strong>Blue = Discrete (Dimensions):</strong> Categorical fields (e.g. <code>State/Province</code>, <code>Category</code>, <code>Sub-Category</code>, <code>Segment</code>, <code>Region</code>) — creates headers</li>
+      <li>🟢 <strong>Green = Continuous (Measures):</strong> Numerical fields (e.g. <code>Sales</code>, <code>Profit</code>, <code>Quantity</code>, <code>Discount</code>) — creates axes</li>
     </ul>
   </div>
 
@@ -151,70 +151,69 @@
   <div>
     <h3>Basic Charts in Tableau ("Show Me")</h3>
     <ul>
-      <li><strong>Bar Charts:</strong> Comparing values across categories (e.g. Fruit consumption across years)</li>
-      <li><strong>Pie Charts:</strong> Part-to-whole proportions (e.g. % of population by region)</li>
-      <li><strong>Treemaps:</strong> Hierarchical or ranked magnitudes (e.g. U.S. libraries by volume count)</li>
-      <li><strong>Maps:</strong> Geographical patterns (e.g. Profit Ratio by State/Province)</li>
+      <li><strong>Bar Charts:</strong> Compare <code>Sales</code> or <code>Profit</code> across <code>Category</code> / <code>Sub-Category</code></li>
+      <li><strong>Pie Charts:</strong> Show part-to-whole <code>Sales</code> share by <code>Segment</code> (<em>Consumer</em>, <em>Corporate</em>, <em>Home Office</em>)</li>
+      <li><strong>Treemaps:</strong> Compare <code>Sales</code> size across all 17 <code>Sub-Category</code> items, coloured by <code>Profit</code></li>
+      <li><strong>Maps:</strong> Visualise <code>Profit</code> or <code>Profit Ratio</code> across <code>State/Province</code> (US &amp; Canada)</li>
     </ul>
   </div>
 
-  <!-- Slide 13: Hands-on 1 - Map -->
+  <!-- Slide 13: Calculated Fields -->
+  <div>
+    <h3>Creating Calculated Fields 🧮</h3>
+    <p>Create a <em>virtual column</em> without editing the raw Excel file (Data Pane dropdown → <strong>Create Calculated Field</strong>):</p>
+    <p><strong>1. Profit Ratio</strong> (needed for our hands-on charts):</p>
+<pre>SUM([Profit]) / SUM([Sales])</pre>
+    <p><strong>2. Profitability Status</strong> (conditional logic):</p>
+<pre>IF [Profit] &gt; 0 THEN "Profitable"
+ELSEIF [Profit] &lt; 0 THEN "Loss"
+ELSE "Break-even"
+END</pre>
+  </div>
+
+  <!-- Slide 14: Hands-on 1 - Map -->
   <div>
     <h3>Hands-On 1: Geographical Map 🗺️</h3>
     <ol>
       <li>Open a new Worksheet (<code>Sheet 1</code>)</li>
-      <li>Drag <strong>State/Province</strong> and <strong>Profit Ratio</strong> onto Columns/Rows</li>
+      <li>Drag <strong>State/Province</strong> and your new <strong>Profit Ratio</strong> onto Columns/Rows</li>
       <li>Open <strong>Show Me</strong> (top-right) and select the <strong>Map</strong> chart</li>
-      <li>Hover over regions to inspect the default <strong>Tooltip</strong></li>
+      <li>Hover over regions (e.g. <em>Texas</em>, <em>Illinois</em>, <em>Pennsylvania</em>) to inspect the default <strong>Tooltip</strong></li>
     </ol>
   </div>
 
-  <!-- Slide 14: Hands-on 2 - Bar Chart -->
+  <!-- Slide 15: Hands-on 2 - Bar Chart -->
   <div>
     <h3>Hands-On 2: Formatted Bar Chart 📊</h3>
     <ol>
       <li>Create a new Worksheet (<code>Sheet 2</code>)</li>
       <li>Drag <strong>State/Province</strong> to Rows and <strong>Profit Ratio</strong> to Columns</li>
       <li>Sort ascending / descending to spot top &amp; bottom performers</li>
-      <li>Right-click the X-axis pill → uncheck <strong>Show Header</strong> to declutter</li>
+      <li>Click the dropdown on the Columns pill → uncheck <strong>Show Header</strong> to declutter</li>
       <li>Click <strong>Label</strong> (Marks card) → tick <strong>Show mark labels</strong></li>
       <li>Format <code>AGG(Profit Ratio)</code> numbers as <strong>Percentage (%)</strong></li>
     </ol>
   </div>
 
-  <!-- Slide 15: Hands-on 3 - Viz in Tooltip -->
+  <!-- Slide 16: Hands-on 3 - Viz in Tooltip -->
   <div>
     <h3>Hands-On 3: Interactive "Viz in Tooltip" ✨</h3>
     <ol>
-      <li>Return to your <strong>Map</strong> worksheet</li>
+      <li>Return to your <strong>Map</strong> worksheet (<code>Sheet 1</code>)</li>
       <li>Click <strong>Tooltip</strong> on the Marks card</li>
       <li>Use <strong>Insert</strong> to add dynamic fields: <code>&lt;State/Province&gt;</code> &amp; <code>&lt;AGG(Profit Ratio)&gt;</code></li>
-      <li>Click <strong>Insert → Sheets →</strong> select your <strong>Bar Chart</strong> sheet</li>
-      <li>Click <strong>OK</strong> and hover over the map — your bar chart now appears dynamically!</li>
+      <li>Click <strong>Insert → Sheets →</strong> select your <strong>Bar Chart</strong> sheet (<code>Sheet 2</code>)</li>
+      <li>Click <strong>OK</strong> and hover over the map — your bar chart now filters dynamically!</li>
     </ol>
-  </div>
-
-  <!-- Slide 16: Calculated Fields -->
-  <div>
-    <h3>Going Further: Calculated Fields 🧮</h3>
-    <p>Create a <em>virtual column</em> using formulas without changing your raw dataset:</p>
-<pre>IF [Avocados] &gt;= [Bananas] AND [Avocados] &gt;= [Grapefruit]
-   AND [Avocados] &gt;= [Peaches] THEN "Avocados"
-ELSEIF [Bananas] &gt;= [Avocados] AND [Bananas] &gt;= [Grapefruit]
-   AND [Bananas] &gt;= [Peaches] THEN "Bananas"
-ELSEIF [Grapefruit] &gt;= [Avocados] AND [Grapefruit] &gt;= [Bananas]
-   AND [Grapefruit] &gt;= [Peaches] THEN "Grapefruit"
-ELSE "Peaches"
-END</pre>
   </div>
 
   <!-- Slide 17: Parameters vs Filters -->
   <div>
     <h3>Going Further: Parameters vs. Filters 🎛️</h3>
     <ul>
-      <li><strong>Filter:</strong> Fixed subset of existing data values; must be edited manually</li>
-      <li><strong>Parameter:</strong> User-defined dynamic variable (not tied to existing data)</li>
-      <li><strong>Example:</strong> Create a <code>Pet Threshold</code> slider parameter to dynamically colour bars <em>Above</em> vs. <em>Below</em> any threshold!</li>
+      <li><strong>Filter:</strong> Fixed subset of existing values (e.g. show only <code>Region = "West"</code>); must be edited manually</li>
+      <li><strong>Parameter:</strong> User-defined dynamic variable not tied to existing data</li>
+      <li><strong>Try it:</strong> Create a <code>Sales Target</code> parameter (e.g. <code>50000</code>), then a Calculated Field <code>SUM([Sales]) &gt;= [Sales Target]</code>, and drag it to <strong>Colour</strong> on a <code>Sub-Category</code> bar chart to highlight bars dynamically!</li>
     </ul>
   </div>
 
@@ -233,10 +232,10 @@ END</pre>
     <h3>What We Covered Today</h3>
     <ul>
       <li>Tableau Public registration &amp; browser-based Web Authoring</li>
-      <li>Connecting &amp; preparing tabular data (Split, Rename, Group)</li>
+      <li>Connecting &amp; preparing <code>sample_-_superstore.xls</code> (Split, Rename, Group)</li>
       <li>Workspace anatomy, Dimensions vs. Measures, and <em>Show Me</em></li>
-      <li>Building Maps, formatted Bar Charts &amp; Viz in Tooltip</li>
-      <li>Calculated Fields &amp; interactive Parameters</li>
+      <li>Calculated Fields (<code>Profit Ratio</code>), Maps, Bar Charts &amp; Viz in Tooltip</li>
+      <li>Interactive Parameters vs. Filters</li>
     </ul>
   </div>
 
@@ -244,9 +243,9 @@ END</pre>
   <div>
     <h3>Homework &amp; Next Steps 📝</h3>
     <ul>
-      <li>Finish the Tableau practice workbook and publish your viz to your Tableau Public profile</li>
-      <li>Explore the <a href="https://public.tableau.com/app/discover" target="_blank">Tableau Public Gallery</a> for visual inspiration</li>
-      <li><strong>Critical Data Literacy:</strong> Watch <em>Coded Bias</em> or <em>The Social Dilemma</em> and note 1 observation &amp; 1 critical reflection for class</li>
+      <li>Finish the Superstore practice workbook and publish your viz to your Tableau Public profile</li>
+      <li>Try relating the <code>Orders</code> sheet with <code>Returns</code> or <code>People</code> in the Data Source tab to explore return rates or regional managers</li>
+      <li>Browse the <a href="https://public.tableau.com/app/discover" target="_blank">Tableau Public Gallery</a> for visual inspiration</li>
       <li>Keep thinking about datasets for your final project!</li>
     </ul>
   </div>

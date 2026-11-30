@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+  <title>Data Representation Visualization - Tableau</title>
+  <!-- This whole presentation was made with Big: https://github.com/tmcw/big -->
+
+  <link href="../big/big.css" rel="stylesheet" type="text/css" />
+  <script src="../big/big.js"></script>
+  <link href="../big/themes/lightWhite.css" rel="stylesheet" type="text/css" />
+
+  <!-- Favicon link below, via https://emojitofavicon.com -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2210 0 100 100%22><text y=%22.90em%22 font-size=%2290%22>📊</text></svg>"></link>
+
+  <style>
+    body {
+      background-color: #EDDD6E;
+      font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, helvetica neue, helvetica, Ubuntu, roboto, noto, segoe ui, arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-style: normal;
+      font-size: 21px;
+    }
+    code, pre {
+      background-color: rgba(255, 255, 255, 0.55);
+      padding: 0.15em 0.35em;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+    }
+    pre {
+      padding: 0.6em;
+      text-align: left;
+      overflow-x: auto;
+    }
+    .note {
+      font-size: 0.75em;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <div>
+    DRV 👐 
+    <br />
+    Week 10: Using Tableau for Tabular Data Visualisation
+  </div>
+
+  <!-- Slide 2: Welcome -->
+  <div>
+    Welcome 👩‍🎤🧑‍🎤👨‍🎤
+  </div>
+
+  <!-- Slide 3: Attendance -->
+  <div>
+    First of all, don't forget to confirm your attendance on
+    <a href="https://www.arts.ac.uk/study-at-ual/course-regulations/attendance-policy/attendance-monitoring" target="_blank">SEAtS App!</a>
+  </div>
+
+  <!-- Slide 4: Learning Outcomes -->
+  <div>
+    <h3>By the end of this session, you'll be able to:</h3>
+    <ul>
+      <li>Set up a free <strong>Tableau Public</strong> account and launch a workbook in your browser</li>
+      <li>Import, clean, and prepare tabular data (Split, Rename, Group)</li>
+      <li>Build interactive charts (Maps, Bar Charts, Pie Charts, Treemaps)</li>
+      <li>Enhance visuals with <strong>Tooltips</strong>, <strong>Calculated Fields</strong>, and <strong>Parameters</strong></li>
+    </ul>
+  </div>
+
+  <!-- Slide 5: Why Tableau? -->
+  <div>
+    <h3>Why learn Tableau?</h3>
+    <ul>
+      <li>Industry-standard tool for Data Analysts &amp; Data Scientists</li>
+      <li>Drag-and-drop interface — rapid exploration with no coding required</li>
+      <li>Built-in interactivity (filters, tooltips, dashboards, stories)</li>
+      <li>Free online portfolio via <strong>Tableau Public</strong></li>
+    </ul>
+  </div>
+
+  <!-- Slide 6: Registering a Free Tableau Public Account -->
+  <div>
+    <h3>Step 1: Create a Free Tableau Public Account</h3>
+    <ol>
+      <li>Go to <a href="https://public.tableau.com" target="_blank">public.tableau.com</a></li>
+      <li>Click <strong>Sign Up for Tableau Public</strong> (Create a Free Profile)</li>
+      <li>Enter your details and create a password</li>
+      <li>Check your inbox and click the <strong>email verification link</strong></li>
+      <li>Sign back in to your new Tableau Public profile</li>
+    </ol>
+  </div>
+
+  <!-- Slide 7: Launching Web Authoring in the Browser -->
+  <div>
+    <h3>Step 2: Start a Workbook in Your Browser</h3>
+    <ol>
+      <li>Once signed in, go to your <strong>Profile</strong> (or hover over <strong>Create</strong> in the top bar)</li>
+      <li>Click <strong>Create a Viz</strong> / <strong>Web Authoring</strong></li>
+      <li>A new blank workbook opens right in your browser — no installation needed!</li>
+    </ol>
+    <p class="note">⚠️ Reminder: Tableau Public is for <strong>public</strong> data only. Never upload private or sensitive datasets. (Prefer working offline? Download the free <em>Tableau Desktop Public Edition</em>.)</p>
+  </div>
+
+  <!-- Slide 8: Connecting to Data -->
+  <div>
+    <h3>Step 3: Connect to Tabular Data</h3>
+    <ul>
+      <li><strong>Files tab:</strong> Drag &amp; drop Excel (<code>.xlsx</code>), CSV (<code>.csv</code>), or text files</li>
+      <li><strong>Connectors tab:</strong> Connect directly to Google Drive or OData</li>
+      <li><strong>Today's dataset:</strong> Download <em>Sample - Superstore / EU Superstore</em> from Moodle (or <a href="https://community.tableau.com/s/contentdocument/0694T000001GnpUQAS" target="_blank">Tableau Community</a>)</li>
+    </ul>
+  </div>
+
+  <!-- Slide 9: Data Preparation -->
+  <div>
+    <h3>Data Preparation in Tableau</h3>
+    <p>Before visualising, inspect your columns in the <strong>Data Source</strong> tab:</p>
+    <ul>
+      <li><strong>Split:</strong> Separate combined text (e.g. <code>"122 min"</code> → <code>122</code> and <code>"min"</code>)</li>
+      <li><strong>Rename:</strong> Give split columns clear names (e.g. <code>Duration_length</code>, <code>Duration_label</code>)</li>
+      <li><strong>Group:</strong> Merge inconsistent categories (e.g. combine <code>"Season"</code> and <code>"Seasons"</code> into <code>"Season &amp; Seasons"</code>)</li>
+    </ul>
+  </div>
+
+  <!-- Slide 10: Exploring the Workspace -->
+  <div>
+    <h3>Exploring the Tableau Workspace</h3>
+    <ol>
+      <li><strong>Data Pane:</strong> Table fields &amp; Calculated Fields</li>
+      <li><strong>Columns &amp; Rows Shelves:</strong> Define axes and layout</li>
+      <li><strong>Marks Card:</strong> Colour, Size, Label, Detail, Tooltip</li>
+      <li><strong>Filters &amp; Pages:</strong> Subset or animate your view</li>
+      <li><strong>Show Me (top-right):</strong> Suggests compatible chart types</li>
+      <li><strong>Bottom Tabs:</strong> Switch between Data Source, Worksheets, Dashboards &amp; Stories</li>
+    </ol>
+  </div>
+
+  <!-- Slide 11: Discrete vs Continuous -->
+  <div>
+    <h3>Quick Recall: Blue vs. Green Pills</h3>
+    <ul>
+      <li>🔵 <strong>Blue = Discrete (Dimensions):</strong> Categorical fields (e.g. <em>State/Province</em>, <em>Birth Region</em>, <em>Year</em>) — creates headers</li>
+      <li>🟢 <strong>Green = Continuous (Measures):</strong> Numerical fields (e.g. <em>Profit Ratio</em>, <em>Sales</em>, <em>Number of Volumes</em>) — creates axes</li>
+    </ul>
+  </div>
+
+  <!-- Slide 12: Choosing the Right Chart -->
+  <div>
+    <h3>Basic Charts in Tableau ("Show Me")</h3>
+    <ul>
+      <li><strong>Bar Charts:</strong> Comparing values across categories (e.g. Fruit consumption across years)</li>
+      <li><strong>Pie Charts:</strong> Part-to-whole proportions (e.g. % of population by region)</li>
+      <li><strong>Treemaps:</strong> Hierarchical or ranked magnitudes (e.g. U.S. libraries by volume count)</li>
+      <li><strong>Maps:</strong> Geographical patterns (e.g. Profit Ratio by State/Province)</li>
+    </ul>
+  </div>
+
+  <!-- Slide 13: Hands-on 1 - Map -->
+  <div>
+    <h3>Hands-On 1: Geographical Map 🗺️</h3>
+    <ol>
+      <li>Open a new Worksheet (<code>Sheet 1</code>)</li>
+      <li>Drag <strong>State/Province</strong> and <strong>Profit Ratio</strong> onto Columns/Rows</li>
+      <li>Open <strong>Show Me</strong> (top-right) and select the <strong>Map</strong> chart</li>
+      <li>Hover over regions to inspect the default <strong>Tooltip</strong></li>
+    </ol>
+  </div>
+
+  <!-- Slide 14: Hands-on 2 - Bar Chart -->
+  <div>
+    <h3>Hands-On 2: Formatted Bar Chart 📊</h3>
+    <ol>
+      <li>Create a new Worksheet (<code>Sheet 2</code>)</li>
+      <li>Drag <strong>State/Province</strong> to Rows and <strong>Profit Ratio</strong> to Columns</li>
+      <li>Sort ascending / descending to spot top &amp; bottom performers</li>
+      <li>Right-click the X-axis pill → uncheck <strong>Show Header</strong> to declutter</li>
+      <li>Click <strong>Label</strong> (Marks card) → tick <strong>Show mark labels</strong></li>
+      <li>Format <code>AGG(Profit Ratio)</code> numbers as <strong>Percentage (%)</strong></li>
+    </ol>
+  </div>
+
+  <!-- Slide 15: Hands-on 3 - Viz in Tooltip -->
+  <div>
+    <h3>Hands-On 3: Interactive "Viz in Tooltip" ✨</h3>
+    <ol>
+      <li>Return to your <strong>Map</strong> worksheet</li>
+      <li>Click <strong>Tooltip</strong> on the Marks card</li>
+      <li>Use <strong>Insert</strong> to add dynamic fields: <code>&lt;State/Province&gt;</code> &amp; <code>&lt;AGG(Profit Ratio)&gt;</code></li>
+      <li>Click <strong>Insert → Sheets →</strong> select your <strong>Bar Chart</strong> sheet</li>
+      <li>Click <strong>OK</strong> and hover over the map — your bar chart now appears dynamically!</li>
+    </ol>
+  </div>
+
+  <!-- Slide 16: Calculated Fields -->
+  <div>
+    <h3>Going Further: Calculated Fields 🧮</h3>
+    <p>Create a <em>virtual column</em> using formulas without changing your raw dataset:</p>
+<pre>IF [Avocados] &gt;= [Bananas] AND [Avocados] &gt;= [Grapefruit]
+   AND [Avocados] &gt;= [Peaches] THEN "Avocados"
+ELSEIF [Bananas] &gt;= [Avocados] AND [Bananas] &gt;= [Grapefruit]
+   AND [Bananas] &gt;= [Peaches] THEN "Bananas"
+ELSEIF [Grapefruit] &gt;= [Avocados] AND [Grapefruit] &gt;= [Bananas]
+   AND [Grapefruit] &gt;= [Peaches] THEN "Grapefruit"
+ELSE "Peaches"
+END</pre>
+  </div>
+
+  <!-- Slide 17: Parameters vs Filters -->
+  <div>
+    <h3>Going Further: Parameters vs. Filters 🎛️</h3>
+    <ul>
+      <li><strong>Filter:</strong> Fixed subset of existing data values; must be edited manually</li>
+      <li><strong>Parameter:</strong> User-defined dynamic variable (not tied to existing data)</li>
+      <li><strong>Example:</strong> Create a <code>Pet Threshold</code> slider parameter to dynamically colour bars <em>Above</em> vs. <em>Below</em> any threshold!</li>
+    </ul>
+  </div>
+
+  <!-- Slide 18: Saving & Sharing -->
+  <div>
+    <h3>Saving &amp; Publishing Your Work 🚀</h3>
+    <ul>
+      <li>In Web Authoring, click <strong>Publish</strong> (top-right) to save to your Tableau Public profile</li>
+      <li>Combine multiple worksheets into a <strong>Dashboard</strong> or narrative <strong>Story</strong></li>
+      <li>Re-open any saved viz anytime and click <strong>Edit</strong> to keep iterating</li>
+    </ul>
+  </div>
+
+  <!-- Slide 19: Recap -->
+  <div>
+    <h3>What We Covered Today</h3>
+    <ul>
+      <li>Tableau Public registration &amp; browser-based Web Authoring</li>
+      <li>Connecting &amp; preparing tabular data (Split, Rename, Group)</li>
+      <li>Workspace anatomy, Dimensions vs. Measures, and <em>Show Me</em></li>
+      <li>Building Maps, formatted Bar Charts &amp; Viz in Tooltip</li>
+      <li>Calculated Fields &amp; interactive Parameters</li>
+    </ul>
+  </div>
+
+  <!-- Slide 20: Homework & Next Steps -->
+  <div>
+    <h3>Homework &amp; Next Steps 📝</h3>
+    <ul>
+      <li>Finish the Tableau practice workbook and publish your viz to your Tableau Public profile</li>
+      <li>Explore the <a href="https://public.tableau.com/app/discover" target="_blank">Tableau Public Gallery</a> for visual inspiration</li>
+      <li><strong>Critical Data Literacy:</strong> Watch <em>Coded Bias</em> or <em>The Social Dilemma</em> and note 1 observation &amp; 1 critical reflection for class</li>
+      <li>Keep thinking about datasets for your final project!</li>
+    </ul>
+  </div>
+
+  <!-- Slide 21: Thank You -->
+  <div>
+    Well done everyone! 🎉
+    <br />
+    Questions?
+  </div>
+
+</body>
+</html>
